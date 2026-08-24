@@ -2,9 +2,12 @@ import { ROUTES } from "@/common/routes";
 import ErrorBoundary from "@/components/common/ErrorBoundary";
 import AppLayout from "@/layout/AppLayout";
 import AuthLayout from "@/layout/AuthLayout";
+import ChangePassword from "@/pages/auth/ChangePassword";
 import ForgotPassword from "@/pages/auth/ForgotPassword";
 import LoginPage from "@/pages/auth/LoginPage";
 import HomePage from "@/pages/main/home";
+import TableCustomPage from "@/pages/main/components/TableCustomPage";
+import FilterCustomPage from "@/pages/main/components/FilterCustomPage";
 import ComingSoon from "@/pages/other/ComingSoon";
 import NotFound from "@/pages/other/NotFound";
 import ServerError from "@/pages/other/ServerError";
@@ -19,6 +22,7 @@ export default function AppRoutes() {
         <Route path="login" element={<LoginPage />} />
         <Route path="forgot-password" element={<ForgotPassword />} />
         <Route path="reset-password" element={<ForgotPassword />} />
+        <Route path="change-password" element={<ChangePassword />} />
       </Route>
 
       <Route path="/login" element={<Navigate to={ROUTES.AUTH.LOGIN.path} replace />} />
@@ -45,6 +49,9 @@ export default function AppRoutes() {
           }
         >
           <Route index element={<HomePage />} />
+          <Route path="components" element={<Navigate to="/components/table" replace />} />
+          <Route path="components/table" element={<TableCustomPage />} />
+          <Route path="components/filter" element={<FilterCustomPage />} />
         </Route>
       </Route>
 

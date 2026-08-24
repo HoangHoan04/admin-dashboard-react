@@ -41,6 +41,20 @@ export const ROUTES = {
       translationKey: "routes.components",
       icon: UsersIcon,
       path: "/components",
+      children: {
+        TABLE_CUSTOM: {
+          key: "TABLE_CUSTOM",
+          label: "routes.table",
+          translationKey: "routes.table",
+          path: "/components/table",
+        },
+        FILTER_CUSTOM: {
+          key: "FILTER_CUSTOM",
+          label: "routes.filter",
+          translationKey: "routes.filter",
+          path: "/components/filter",
+        },
+      },
     },
 
     OTHER: {
