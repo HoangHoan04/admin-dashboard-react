@@ -1,0 +1,311 @@
+// Ported 1:1 from admin-dashboard-angular/src/app/layout/auth-layout/auth-layout.component.scss
+$primary-color: #3b82f6;
+$text-main: #0f172a;
+$text-secondary: #64748b;
+$bg-gradient: linear-gradient(135deg, #2563eb 0%, #0f172a 100%);
+$blur-intensity: 80px;
+
+.auth-layout {
+  display: flex;
+  min-height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  background-color: #fafaf9;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+
+  .auth-bg {
+    position: relative;
+    flex: 1.2;
+    background: $bg-gradient;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    padding: 40px;
+    z-index: 1;
+
+    @media (max-width: 992px) {
+      display: none;
+    }
+
+    .auth-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur($blur-intensity);
+      opacity: 0.25;
+      mix-blend-mode: screen;
+      animation: float-blob 20s infinite alternate ease-in-out;
+
+      &--1 {
+        top: -10%;
+        left: -10%;
+        width: 500px;
+        height: 500px;
+        background: #3b82f6;
+      }
+
+      &--2 {
+        bottom: -10%;
+        right: -10%;
+        width: 600px;
+        height: 600px;
+        background: #1d4ed8;
+        animation-delay: -5s;
+      }
+
+      &--3 {
+        top: 30%;
+        right: 10%;
+        width: 300px;
+        height: 300px;
+        background: #93c5fd;
+        animation-delay: -10s;
+      }
+
+      &--4 {
+        bottom: 20%;
+        left: 10%;
+        width: 400px;
+        height: 400px;
+        background: #2563eb;
+        animation-delay: -15s;
+      }
+    }
+
+    .auth-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 30px 30px;
+      opacity: 0.6;
+      z-index: 2;
+    }
+
+    .auth-glass-card {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      max-width: 460px;
+      padding: 48px;
+      background: rgba(255, 255, 255, 0.07);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 32px;
+
+      .glass-title {
+        color: #ffffff;
+        font-size: 26px;
+        font-weight: 700;
+        line-height: 1.4;
+        margin: 0;
+        letter-spacing: -0.5px;
+      }
+
+      .glass-desc {
+        color: rgba(255, 255, 255, 0.75);
+        font-size: 15px;
+        line-height: 1.6;
+        margin: 0;
+      }
+
+      .glass-graphic-container {
+        position: relative;
+        width: 240px;
+        height: 160px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        .graphic-shape {
+          position: absolute;
+          filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.15));
+          animation: float-shape 6s infinite ease-in-out;
+        }
+
+        .shape-sphere {
+          width: 80px;
+          height: 80px;
+          border-radius: 50%;
+          background: radial-gradient(circle at 30% 30%, #eff6ff 0%, #3b82f6 50%, #1e3a8a 100%);
+          z-index: 3;
+          animation-duration: 5s;
+        }
+
+        .shape-donut {
+          width: 90px;
+          height: 90px;
+          border-radius: 50%;
+          border: 22px solid #93c5fd;
+          background: transparent;
+          z-index: 2;
+          transform: rotate(45deg);
+          animation-duration: 7s;
+          animation-delay: -2s;
+          top: 15%;
+          left: 10%;
+        }
+
+        .shape-pill {
+          width: 100px;
+          height: 40px;
+          border-radius: 20px;
+          background: linear-gradient(
+            135deg,
+            rgba(255, 255, 255, 0.4) 0%,
+            rgba(255, 255, 255, 0.1) 100%
+          );
+          backdrop-filter: blur(5px);
+          border: 1px solid rgba(255, 255, 255, 0.3);
+          z-index: 4;
+          transform: rotate(-25deg);
+          animation-duration: 9s;
+          animation-delay: -4s;
+          bottom: 10%;
+          right: 15%;
+        }
+      }
+    }
+  }
+
+  .auth-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: 40px 24px;
+    background: var(--background);
+    z-index: 10;
+    box-shadow: -10px 0 30px rgba(0, 0, 0, 0.01);
+    position: relative;
+
+    .auth-top-actions {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    @media (max-width: 992px) {
+      flex: 1;
+      justify-content: center;
+      gap: 40px;
+
+      .auth-top-actions {
+        top: 16px;
+        right: 16px;
+      }
+    }
+  }
+
+  .auth-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    align-self: flex-start;
+    margin-left: 10%;
+
+    @media (max-width: 992px) {
+      align-self: center;
+      margin-left: 0;
+    }
+
+    .auth-logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      background: rgba($primary-color, 0.08);
+      color: $primary-color;
+      border-radius: 12px;
+      font-size: 24px;
+      border: 1px solid rgba($primary-color, 0.15);
+    }
+
+    .auth-brand {
+      font-size: 24px;
+      font-weight: 800;
+      color: #1c1917;
+      letter-spacing: -0.8px;
+    }
+  }
+
+  .auth-card {
+    width: 100%;
+    max-width: 420px;
+    margin: auto 0;
+    padding: 20px 0;
+  }
+
+  .auth-copy {
+    font-size: 13px;
+    color: $text-secondary;
+    margin: 0;
+    text-align: center;
+  }
+}
+
+html.dark {
+  .auth-layout {
+    background-color: #0f172a;
+  }
+
+  .auth-content {
+    background: var(--background, #0f172a);
+    box-shadow: -10px 0 30px rgba(0, 0, 0, 0.3);
+  }
+
+  .auth-header {
+    .auth-brand {
+      color: #f1f5f9;
+    }
+
+    .auth-logo {
+      background: rgba(59, 130, 246, 0.15);
+      border-color: rgba(59, 130, 246, 0.25);
+    }
+  }
+
+  .auth-copy {
+    color: #64748b;
+  }
+}
+
+@keyframes float-blob {
+  0% {
+    transform: translate(0px, 0px) scale(1);
+  }
+
+  50% {
+    transform: translate(30px, -50px) scale(1.05);
+  }
+
+  100% {
+    transform: translate(-20px, 20px) scale(0.95);
+  }
+}
+
+@keyframes float-shape {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-15px) rotate(10deg);
+  }
+}
