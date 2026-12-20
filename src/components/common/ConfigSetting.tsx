@@ -23,6 +23,7 @@ import { useToast } from "@/store/toastStore";
 import { Copy, LogOut, RefreshCw, Settings } from "lucide-react";
 import React from "react";
 import { useTranslation } from "react-i18next";
+import { runCircularThemeTransition } from "@/utils/circularThemeTransition";
 
 const primaryColors = [
   { name: "blue", value: "#3b82f6" },
@@ -259,7 +260,22 @@ export const ConfigSetting: React.FC = () => {
                 </span>
                 <Select
                   value={settings.theme}
-                  onValueChange={(val: any) => updateSettings({ theme: val })}
+                  onValueChange={(val: any) => {
+                    runCircularThemeTransition(null, () => {
+                      updateSettings({ theme: val });
+                      const root = window.document.documentElement;
+                      if (val === "dark") {
+                        root.classList.add("dark");
+                      } else if (val === "light") {
+                        root.classList.remove("dark");
+                      } else {
+                        const systemDark = window.matchMedia(
+                          "(prefers-color-scheme: dark)",
+                        ).matches;
+                        root.classList.toggle("dark", systemDark);
+                      }
+                    });
+                  }}
                 >
                   <SelectTrigger className="w-30 h-8 text-xs">
                     <SelectValue />
